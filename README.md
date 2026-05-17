@@ -1,0 +1,5 @@
+Vai trò của HTTP Status Codes: Chúng là “ngôn ngữ chung” giữa server và client. Khi API trả về mã trạng thái chính xác (200, 201, 404, 500…), client có thể dễ dàng biết kết quả của request là thành công hay thất bại, và xử lý phù hợp. Điều này giúp API trở nên robust và dễ tích hợp với nhiều hệ thống khác nhau.
+
+Trả về null thay vì ResponseEntity với HttpStatus.NOT_FOUND: Nếu API chỉ trả về null hoặc {} khi không tìm thấy Item, client không thể phân biệt được đó là lỗi hay dữ liệu rỗng. Điều này gây khó khăn trong xử lý logic phía client (ví dụ: hiển thị thông báo “Item không tồn tại” hay “Kho rỗng”). Trả về 404 Not Found giúp client biết rõ nguyên nhân và phản ứng chính xác.
+
+Jackson Dataformat XML: Spring Boot mặc định hỗ trợ JSON thông qua Jackson. Để hỗ trợ Content Negotiation (trả về JSON hoặc XML tùy theo header Accept), ta cần thêm dependency jackson-dataformat-xml. Khi đó, Spring Boot sẽ tự động serialize đối tượng sang XML nếu client gửi Accept: application/xml. Đây là cách duy trì khả năng tích hợp với cả hệ thống cũ (XML) và mới (JSON).
